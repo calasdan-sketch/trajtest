@@ -39,6 +39,8 @@ def load_trace(path) -> Trajectory:
                 event = json.loads(line)
             except json.JSONDecodeError as exc:
                 raise ValueError(f"{path}:{line_no}: malformed JSON: {exc}") from exc
+            if not isinstance(event, dict):
+                raise ValueError(f"{path}:{line_no}: expected a JSON object per line")
             etype = event.get("type")
             if etype == "tool_call":
                 args = event.get("args")

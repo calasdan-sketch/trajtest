@@ -117,3 +117,16 @@ def test_failing_run_names_the_next_command(tmp_path, capsys):
     last = capsys.readouterr().out.strip().splitlines()[-1]
     assert last.startswith("verdict: needs attention")
     assert f"trajtest run {bad}" in last
+
+
+def test_run_prints_no_assert_rewrite_warning(tmp_path):
+    """`import trajtest` happens before pytest starts, which used to make every
+    `trajtest run` end with 'PytestAssertRewriteWarning: Module already
+    imported so cannot be rewritten; trajtest'."""
+    assert main(["init", "--dir", str(tmp_path)]) == 0
+    proc = subprocess.run(
+        [VENV_PY, "-m", "trajtest.cli", "run", str(tmp_path / "test_trajtest_example.py")],
+        capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "warning" not in (proc.stdout + proc.stderr).lower()

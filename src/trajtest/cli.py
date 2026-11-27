@@ -91,7 +91,11 @@ def cmd_run(args) -> int:
     root = args.path if os.path.isdir(args.path) else os.path.dirname(
         os.path.abspath(args.path))
     argv = [args.path, "--import-mode=importlib", "-p", "no:cacheprovider",
-            "--rootdir", root]
+            "--rootdir", root,
+            # trajtest is imported by this CLI before pytest loads its plugin,
+            # so pytest warns it cannot rewrite asserts in it: nothing to fix.
+            "-W", "ignore:Module already imported so cannot be rewritten"
+                  ":pytest.PytestAssertRewriteWarning"]
     if args.k:
         argv += ["-k", args.k]
     if args.verbose:

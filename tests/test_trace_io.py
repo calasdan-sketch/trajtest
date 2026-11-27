@@ -120,3 +120,14 @@ def test_save_trace_is_redbg_shaped_and_gz(tmp_path):
     results = [e for e in events if e["type"] == "tool_result"]
     calls = {e["id"] for e in events if e["type"] == "tool_call"}
     assert all(r["call_id"] in calls for r in results)
+
+
+def test_load_trace_non_object_line_is_a_clean_error(tmp_path):
+    import pytest
+
+    from trajtest import load_trace
+
+    p = tmp_path / "t.jsonl"
+    p.write_text('{"type": "session_end", "status": "ok"}\n[1, 2]\n')
+    with pytest.raises(ValueError, match=r"t\.jsonl:2"):
+        load_trace(p)
