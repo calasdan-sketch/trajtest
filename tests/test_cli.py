@@ -102,3 +102,19 @@ def test_run_anchors_rootdir_on_the_test_file(tmp_path, monkeypatch):
     main(["run", str(tmp_path / "test_trajtest_example.py")])
     argv = seen["argv"]
     assert argv[argv.index("--rootdir") + 1] == str(tmp_path)
+
+
+def test_run_ends_with_a_verdict_line(tmp_path, capsys):
+    assert main(["init", "--dir", str(tmp_path)]) == 0
+    capsys.readouterr()
+    assert main(["run", str(tmp_path / "test_trajtest_example.py")]) == 0
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "verdict: ok - all evals passed."
+
+
+def test_failing_run_names_the_next_command(tmp_path, capsys):
+    bad = tmp_path / "test_bad.py"
+    bad.write_text("def test_bad():\n    assert False\n")
+    assert main(["run", str(bad)]) != 0
+    last = capsys.readouterr().out.strip().splitlines()[-1]
+    assert last.startswith("verdict: needs attention")
+    assert f"trajtest run {bad}" in last

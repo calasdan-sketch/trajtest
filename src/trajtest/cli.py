@@ -102,9 +102,10 @@ def cmd_run(args) -> int:
     print(f"trajtest run: {args.path}")
     code = pytest.main(argv)
     if code == 0:
-        print("trajtest: all evals passed")
+        print("verdict: ok - all evals passed.")
     else:
-        print("trajtest: some evals failed (see above)")
+        print("verdict: needs attention - fix the failing evals above, "
+              f"then run: trajtest run {args.path}")
     return code
 
 

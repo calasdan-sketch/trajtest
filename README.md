@@ -1,11 +1,43 @@
-# trajtest — pytest for agent trajectories
+<!-- Image URLs are absolute on purpose: GitHub resolves relative paths, PyPI does not. -->
+![trajtest: Pytest for agent trajectories.](https://raw.githubusercontent.com/calasdan-sketch/trajtest/main/docs/brand/trajtest-banner.png)
 
-**Assert on what an agent *did*, not just what it *said*.**
+**Assert on what an agent *did*, not just what it *said*: tool calls, their order and arguments, and the side effects left behind.**
 
-`trajtest` runs an agent against a mock world (in-memory FS, mock HTTP, KV
-store) and lets you assert on its **trajectory** — which tools it called, in
-what order, with what arguments, and what side effects it left behind.
-Deterministic. Local-first. No LLM-as-judge. CI-ready.
+```bash
+pip install trajtest && trajtest init && trajtest run test_trajtest_example.py
+```
+
+Needs Python 3.10 or newer; `pytest` is installed with it. `init` writes an example eval, `run` runs it with pytest.
+
+A real run, first time (the scaffold includes a lying agent that trajtest catches; that test expects the failure, so the suite is green):
+
+```
+wrote ./test_trajtest_example.py
+run it with: trajtest run ./test_trajtest_example.py
+trajtest run: test_trajtest_example.py
+..                                                                       [100%]
+2 passed in 0.01s
+verdict: ok - all evals passed.
+```
+
+*Pasted from a real run in a temporary folder (only the timing varies; paths shown with forward slashes).*
+
+- **Runs your agent in a mock world.** In-memory filesystem, mock HTTP and a key-value store. Strict by design: a missing file or unmocked request raises.
+- **Asserts on the trajectory.** Which tools were called, in what order, with what arguments, and what the world looks like afterwards (`world_file()` checks the world, not the narration).
+- **Deterministic and local.** No LLM-as-judge, no network, CI-ready through pytest.
+
+[![PyPI](https://img.shields.io/pypi/v/trajtest)](https://pypi.org/project/trajtest/)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Python](https://img.shields.io/badge/python-%3E%3D3.10-blue)
+
+## Limits up front
+
+- trajtest cannot tell you your assertions are meaningful: `Expect(t).finished().assert_all()` is a weak eval and it will pass.
+- The mock world is not the real world: no network latency, file permissions or metadata, and no concurrent access.
+- Deterministic assertions against a stochastic agent are brittle; use `sample()`, seeds and order-flexible assertions.
+- Single-threaded, no framework adapters, no LLM-as-judge. Details: [Limitations](#limitations-honest).
+
+## Example
 
 ```python
 from trajtest import Expect, World, run
