@@ -1,6 +1,7 @@
 """trajtest CLI: scaffold evals and run them."""
 
 import argparse
+import os
 import sys
 
 from trajtest import __version__
@@ -85,7 +86,12 @@ def cmd_run(args) -> int:
     # importlib mode: repeated in-process runs of files with the same basename
     # (e.g. two scaffolds in different dirs) must not collide in sys.modules,
     # which made pytest return INTERRUPTED intermittently.
-    argv = [args.path, "--import-mode=importlib", "-p", "no:cacheprovider"]
+    # --rootdir: anchor on the test file, not on the cwd's ancestors, so
+    # running from an unrelated directory never makes pytest scan it.
+    root = args.path if os.path.isdir(args.path) else os.path.dirname(
+        os.path.abspath(args.path))
+    argv = [args.path, "--import-mode=importlib", "-p", "no:cacheprovider",
+            "--rootdir", root]
     if args.k:
         argv += ["-k", args.k]
     if args.verbose:

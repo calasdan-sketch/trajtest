@@ -25,7 +25,7 @@ from trajtest.recorder import TOOLS, Note, ToolCall, Trajectory, run, sample
 from trajtest.trace_io import load_trace
 from trajtest.world import Clock, FakeFS, FakeHTTP, FakeResponse, KVStore, World
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 __all__ = [
     "ANY",

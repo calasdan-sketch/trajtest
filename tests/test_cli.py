@@ -90,3 +90,15 @@ def test_scaffold_world_signature_order(tmp_path):
     text = (tmp_path / "test_trajtest_example.py").read_text()
     assert ".world(lambda" not in text  # lambda must not be the 1st arg
     assert "pytest.raises(EvalFailure)" in text
+
+
+def test_run_anchors_rootdir_on_the_test_file(tmp_path, monkeypatch):
+    """Running from an unrelated cwd must not make pytest scan the cwd's tree."""
+    import trajtest.cli as cli
+
+    seen = {}
+    monkeypatch.setattr("pytest.main", lambda argv: seen.setdefault("argv", argv) and 0)
+    assert main(["init", "--dir", str(tmp_path)]) == 0
+    main(["run", str(tmp_path / "test_trajtest_example.py")])
+    argv = seen["argv"]
+    assert argv[argv.index("--rootdir") + 1] == str(tmp_path)
