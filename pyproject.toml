@@ -31,7 +31,7 @@ dependencies = ["pytest>=7"]
 Homepage = "https://github.com/calasdan-sketch/trajtest"
 Repository = "https://github.com/calasdan-sketch/trajtest"
 Issues = "https://github.com/calasdan-sketch/trajtest/issues"
-Changelog = "https://github.com/calasdan-sketch/trajtest/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/calasdan-sketch/trajtest/blob/master/CHANGELOG.md"
 
 [project.scripts]
 trajtest = "trajtest.cli:main"

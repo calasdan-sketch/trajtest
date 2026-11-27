@@ -94,7 +94,6 @@ def test_scaffold_world_signature_order(tmp_path):
 
 def test_run_anchors_rootdir_on_the_test_file(tmp_path, monkeypatch):
     """Running from an unrelated cwd must not make pytest scan the cwd's tree."""
-    import trajtest.cli as cli
 
     seen = {}
     monkeypatch.setattr("pytest.main", lambda argv: seen.setdefault("argv", argv) and 0)

@@ -1,5 +1,5 @@
 <!-- Image URLs are absolute on purpose: GitHub resolves relative paths, PyPI does not. -->
-![trajtest: Pytest for agent trajectories.](https://raw.githubusercontent.com/calasdan-sketch/trajtest/main/docs/brand/trajtest-banner.png)
+![trajtest: Pytest for agent trajectories.](https://raw.githubusercontent.com/calasdan-sketch/trajtest/master/docs/brand/trajtest-banner.png)
 
 **Assert on what an agent *did*, not just what it *said*: tool calls, their order and arguments, and the side effects left behind.**
 
