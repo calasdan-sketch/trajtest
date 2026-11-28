@@ -23,7 +23,7 @@ classifiers = [
 ]
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Calas Automations Inc.", email = "calasdan-sketch@users.noreply.github.com" }]
+authors = [{ name = "Calas Automations Inc.", email = "office@calasautomations.com" }]
 keywords = ["agents", "eval", "evals", "testing", "trajectory", "pytest", "ai-agents", "mock", "ci"]
 dependencies = ["pytest>=7"]
 
